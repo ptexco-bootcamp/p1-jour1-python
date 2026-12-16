@@ -28,7 +28,7 @@
 | 1. Lire | lasio (`lasio.read`), pandas (`read_csv`, `skiprows`, `na_values`, `set_index`) |
 | 2. Inventorier | pandas (`notna`, `mean`, `dropna`, `describe`) |
 | 3. Raccorder | pandas (`concat`, `index.duplicated`, `to_csv`) |
-| 4. Zones | pandas (`.loc`, `groupby`) |
+| 4. Zones | pandas (`merge_asof`, `groupby`) |
 | 5. Graphique | matplotlib |
 
 Ne modifiez pas le dossier `tests/` : le formateur vérifie qu'il est intact.
