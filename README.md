@@ -5,33 +5,36 @@
 > Question du jour : **« Qu'y a-t-il dans ce fichier ? »**
 > Puits LFJ-3, champ South-Maddix (Central Maddix, Kansas) : run 1 (LAS), run 2 (CSV) et tops. Profondeurs en pieds.
 
-## Votre livrable
+## Vos 4 livrables
 
-1. Les 16 tests de `pytest -q` en vert (fonctions de `exercices.py` et présence des données).
-2. L'inventaire du puits dans `resultats/inventaire_LFJ-3.csv`.
-3. Les moyennes par formation dans `resultats/moyennes_par_zone.csv`.
-4. Le log composite avec les tops dans `figures/log_composite_LFJ-3.png`.
+| Fichier | Produit à l'étape du notebook |
+| --- | --- |
+| `resultats/inventaire_LFJ-3.csv` | 3.2 |
+| `resultats/LFJ-3_raccorde.csv` | 4.1 |
+| `resultats/moyennes_par_zone.csv` | 4.2 |
+| `figures/log_composite_LFJ-3.png` | 5 |
+
+`pytest -q` vérifie les données et les 4 livrables : 11 tests en vert à la fin de la journée.
 
 ## Comment travailler
 
 1. Ouvrez le dossier dans VS Code et choisissez l'interpréteur `ptexco-geo`.
-2. Ouvrez `TP_jour1.ipynb` et suivez-le dans l'ordre.
-3. Chaque fois qu'il vous demande une fonction, complétez-la dans `exercices.py`.
-4. Vérifiez dans le terminal : `conda activate ptexco-geo`, puis `pytest -q` (ou une seule fonction : `pytest -q -k couverture`).
-5. En fin de journée : `git add -A`, `git commit -m "Jour 1"`, `git push`, coche verte sur GitHub.
+2. Ouvrez `TP_jour1.ipynb` et exécutez les cellules dans l'ordre. Dans les cellules à compléter, remplacez chaque `...`.
+3. Après chaque partie, dans le terminal : `pytest -q`. Le message d'un test rouge indique l'étape à revoir.
+4. En fin de journée : enregistrez le notebook, puis `git add -A`, `git commit -m "Jour 1"`, `git push`, coche verte sur GitHub.
 
-| Partie | Fonctions à écrire | Bibliothèque |
-| --- | --- | --- |
-| 1. Lire | `lire_las`, `lire_csv_puits`, `lire_tops` | lasio, pandas (`read_csv`, `skiprows`, `na_values`) |
-| 2. Inventorier | `taux_remplissage`, `couverture`, `intervalle`, `filtrer` | pandas (`notna`, `first_valid_index`, `.loc`, masques) |
-| 3. Raccorder | `raccorder` | pandas (`concat`, `index.duplicated`) |
-| 4. Zones | `ajouter_zone`, `moyennes_par_zone` | pandas (`merge_asof`, `groupby`) |
-| 5. Graphique | `log_composite` | matplotlib |
+| Partie | Ce que vous utilisez |
+| --- | --- |
+| 1. Lire | lasio (`lasio.read`), pandas (`read_csv`, `skiprows`, `na_values`, `set_index`) |
+| 2. Inventorier | pandas (`notna`, `mean`, `dropna`, `describe`) |
+| 3. Raccorder | pandas (`concat`, `index.duplicated`, `to_csv`) |
+| 4. Zones | pandas (`.loc`, `groupby`) |
+| 5. Graphique | matplotlib |
 
 Ne modifiez pas le dossier `tests/` : le formateur vérifie qu'il est intact.
 
 ## Données
 
-Les données ne sont **pas** dans ce modèle public : vous les avez reçues par e-mail (PTExCO_Donnees_Phase1.zip). Copiez tout le contenu du dossier `jour1` dans `data/` de votre copie privée, puis Commit et Push, avant de commencer. Détails : `data/LISEZMOI.md`.
+Les données ne sont **pas** dans ce modèle public : vous les avez reçues par e-mail (PTExCO_Donnees_Phase1.zip). Copiez tout le contenu du dossier `jour1` dans `data/` de votre copie privée avant de commencer. Détails : `data/LISEZMOI.md`.
 
 Votre dépôt doit rester privé. Voir `DATA_LICENSE.md`.
